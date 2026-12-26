@@ -1,0 +1,18 @@
+<nav class="navbar">
+
+  <div class="brand">
+    Demo Commerce
+  </div>
+
+  <div class="user-info">
+
+    @if (user$ | async; as user) {
+      <span>{{ user.name }}</span>
+      <span class="role">{{ user.role }}</span>
+
+      <button (click)="logout()">Logout</button>
+    }
+
+  </div>
+
+</nav>
