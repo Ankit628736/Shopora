@@ -1,0 +1,46 @@
+<div>
+  <a routerLink="/admin">Back to Admin</a>
+</div>
+<div class="user-list-container">
+  <h2>User Management</h2>
+
+  @if (loading) {
+    <p>Loading users...</p>
+  }
+
+  @if (errorMessage) {
+    <p class="error-message">{{ errorMessage }}</p>
+  }
+
+  @if (!loading && !errorMessage) {
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (user of users; track user.id) {
+          <tr>
+            <td>{{ user.id }}</td>
+            <td>{{ user.name }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.role }}</td>
+            <td>
+              <button (click)="deleteUser(user.id)">Delete</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5">No users found.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>
